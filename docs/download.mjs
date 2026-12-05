@@ -19,7 +19,7 @@ if (release?.version && dmglink && dmglink.pathname.toLowerCase().endsWith(".dmg
 
   const channel = release.preview ? "开发预览版" : "正式版";
   document.querySelector("#release-status").textContent = `${release.version} · ${channel}`;
-  document.querySelector("#preview-note").hidden = !release.preview;
+  document.querySelector("#first-open-note").hidden = release.notarized === true;
   document.querySelector("#preview-layout").hidden = !release.preview;
 
   const notes = releaseURL(release.notes);
